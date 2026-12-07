@@ -1,0 +1,186 @@
+/* ---------- Design tokens ---------- */
+:root{
+  --bg:#f6f5fb;        /* page background */
+  --surface:#fff;      /* card / panel background */
+  --ink:#16122e;       /* primary text color */
+  --muted:#6a6590;     /* secondary text */
+  --line:#e3e0f2;      /* borders */
+  --brand:#3d2cb0;     /* brand purple */
+  --brand2:#1c1260;    /* deep brand purple */
+  --accent:#f26b21;    /* CTA orange */
+  --gold:#ffd36e;      /* highlight gold */
+}
+
+/* ---------- Resets ---------- */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "DM Sans",system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Unbounded","DM Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* ---------- Layout helpers ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.page{padding-top:34px;min-height:70vh}
+.h1{font-size:clamp(1.5rem,3.5vw,2.2rem);margin-bottom:20px;letter-spacing:-.02em}
+
+/* ---------- Navbar ---------- */
+.nav-bar{background:var(--brand2);color:#fff;position:sticky;top:0;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.logo{font-weight:800;font-size:1.25rem;letter-spacing:-.02em}.logo span{color:var(--gold)}
+.links{display:flex;gap:26px;font-weight:500;font-size:.95rem}
+.links a{opacity:.8}.links a:hover,.links a.active{opacity:1}
+.auth{display:flex;align-items:center;gap:4px;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:3px}
+.auth a,.auth button{padding:7px 16px;border-radius:99px;font-size:.9rem;font-weight:700;border:0;background:none;color:#fff;cursor:pointer}
+.auth .su{background:var(--accent)} /* "Sign up" CTA */
+.who{padding:0 10px;font-size:.9rem}
+
+/* ---------- Hero section ---------- */
+.hero{background:radial-gradient(900px 500px at 85% 20%,#5a44e0 0,transparent 60%),linear-gradient(160deg,#2a1c86,#160e55 70%);color:#fff;border-radius:0 0 36px 36px;padding-bottom:40px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center;padding-top:44px;padding-bottom:40px}
+.hero h1{font-size:clamp(2rem,5.6vw,3.9rem);font-weight:800;letter-spacing:-.03em}
+.hero p{max-width:440px;color:#d8d3ff;margin:20px 0 0}
+
+/* Decorative ticket stubs in hero */
+.stubs{position:relative;height:280px}
+.stub{position:absolute;width:210px;height:112px;background:var(--gold);color:#2b1a05;border-radius:14px;padding:16px 18px;font-family:"Unbounded",sans-serif;font-weight:700;font-size:.8rem}
+.stub small{display:block;font-family:"DM Sans";font-weight:500;opacity:.7;margin-top:4px}
+.stub.a{top:20px;left:10px;transform:rotate(-8deg)}
+.stub.b{top:100px;left:70px;transform:rotate(5deg);background:var(--accent);color:#fff}
+.stub.c{top:185px;left:20px;transform:rotate(-3deg);background:#fff;color:var(--brand2)}
+
+/* ---------- Search bar ---------- */
+.search{background:var(--surface);color:var(--ink);border-radius:20px;padding:10px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr auto;gap:6px;box-shadow:0 18px 40px -12px rgba(20,10,80,.35)}
+.f{display:flex;flex-direction:column;padding:8px 14px;border-left:1px solid var(--line);min-width:0}
+.f:first-child{border:0}
+.f label{font-size:.72rem;color:var(--muted);font-weight:700}
+.f input,.f select{border:0;background:transparent;padding:2px 0;width:100%;outline:0;font-weight:500}
+.go{background:var(--accent);color:#fff;border:0;border-radius:14px;padding:0 26px;font-weight:700;cursor:pointer}
+
+/* ---------- Section headers ---------- */
+.sec{padding-top:50px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h2{font-size:clamp(1.3rem,3vw,1.8rem);font-weight:700;letter-spacing:-.02em}
+.more{color:var(--brand);font-weight:700}
+.count{margin:30px 0 18px}
+
+/* ---------- Chips / category toggles ---------- */
+.chips,.cats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 16px;cursor:pointer;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.cat{border:0;background:transparent;padding:6px 12px;border-radius:99px;cursor:pointer;color:var(--muted);font-weight:500}
+.cat[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+.page .search{box-shadow:none;border:1px solid var(--line)}
+
+/* ---------- Event cards grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{position:relative;background:var(--surface);border-radius:18px;border:1px solid var(--line);display:flex;flex-direction:column;transition:translate .2s}
+.card:hover{translate:0 -4px}
+.art{height:150px;border-radius:17px 17px 0 0;display:flex;align-items:flex-end;padding:12px;gap:6px}
+.tag{background:rgba(255,255,255,.92);color:#16122e;border-radius:8px;padding:2px 9px;font-size:.76rem;font-weight:700}
+.tag.paid{background:var(--accent);color:#fff}
+
+/* "Ticket stub" effect: notched bottom of card body */
+.body{padding:18px 16px 16px;border-top:2px dashed var(--line);position:relative}
+.body::before,.body::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.body::before{left:-11px;clip-path:inset(0 0 0 50%)}
+.body::after{right:-11px;clip-path:inset(0 50% 0 0)}
+.body h3{font-size:1rem;margin-bottom:6px}
+.meta{color:var(--muted);font-size:.88rem}
+.price{font-weight:700;margin-top:10px}
+.empty{grid-column:1/-1;text-align:center;padding:40px 0;color:var(--muted)}
+
+/* ---------- Role cards (home page) ---------- */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.role{background:var(--brand2);color:#fff;border-radius:20px;padding:26px}
+.role:nth-child(2){background:var(--accent)}
+.role:nth-child(3){background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.role h3{font-size:1.1rem;margin-bottom:10px}.role p{margin:0;font-size:.95rem}
+
+/* ---------- Event details ---------- */
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.art.big{height:340px;border-radius:20px}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:18px 0}
+.dl dt{color:var(--muted)}.dl dd{margin:0;font-weight:500}
+
+/* ---------- Buttons ---------- */
+.btn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:12px 24px;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:default}
+.note{font-size:.85rem;color:var(--muted);margin-top:10px}
+.ok{color:#0a7a4f;font-weight:700}
+
+/* ---------- Auth forms ---------- */
+.authbox{max-width:420px;margin:20px auto;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:16px}
+.authbox label{display:grid;gap:4px;font-weight:500;font-size:.9rem}
+.authbox input,.authbox select,.inline input,.inline select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+
+/* ---------- Dashboard stats + tables ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--muted)}
+.stat b{display:block;font:700 1.6rem "Unbounded",sans-serif;color:var(--ink);margin-bottom:4px}
+.inline{display:flex;flex-wrap:wrap;gap:10px}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
+th{font-size:.82rem;color:var(--muted)}
+tr:last-child td{border:0}
+.link{background:none;border:0;color:var(--brand);font-weight:700;cursor:pointer}.link.danger{color:#c62828}
+
+/* ---------- Footer ---------- */
+footer{margin-top:80px;padding:28px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* ---------- Responsive (≤860px) ---------- */
+@media (max-width:860px){
+  .links,.who{display:none}
+  .hero-grid{grid-template-columns:1fr}.stubs{display:none}
+  .search{grid-template-columns:1fr 1fr}.f{border:0;background:var(--bg);border-radius:12px}.f:first-child{grid-column:1/-1}.go{grid-column:1/-1;padding:14px}
+  .roles,.detail{grid-template-columns:1fr}
+}
+
+/* ---------- Create-event form ---------- */
+.event-form{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.event-form input,.event-form select,.event-form textarea{
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);width:100%
+}
+.event-form textarea{resize:vertical;font-family:inherit}
+.form-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:860px){.form-row{grid-template-columns:1fr 1fr}}
+
+/* ---------- Modal (QR + attendees) ---------- */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(20,10,80,.55);
+  display:flex;align-items:center;justify-content:center;
+  z-index:50;padding:20px
+}
+.modal{
+  position:relative;background:var(--surface);color:var(--ink);
+  border-radius:20px;padding:28px;max-width:560px;width:100%;
+  max-height:88vh;overflow-y:auto;box-shadow:0 30px 60px -10px rgba(20,10,80,.4)
+}
+.modal h2{margin-bottom:6px}
+.modal h3{margin:22px 0 10px;font-size:1.05rem}
+.modal-close{
+  position:absolute;top:10px;right:14px;background:none;border:0;
+  font-size:1.8rem;line-height:1;color:var(--muted);cursor:pointer
+}
+.modal-close:hover{color:var(--ink)}
+
+/* QR code section inside the modal */
+.qr-section{text-align:center;margin-top:8px}
+.qr-section img{display:block;margin:14px auto 0;border:1px solid var(--line);border-radius:12px}
+
+
+/* Organizer verification fields in signup form */
+.org-fields{
+  display:grid;gap:12px;margin-top:6px;padding:18px;
+  background:var(--bg);border:1px dashed var(--line);border-radius:14px
+}
+.org-fields label{display:grid;gap:4px;font-weight:500;font-size:.9rem}
+.org-fields input,.org-fields textarea{
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);
+  font:inherit;color:inherit
+}
+.org-fields textarea{resize:vertical;min-height:80px}
+.org-fields .note{margin:0 0 4px}

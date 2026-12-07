@@ -1,0 +1,7 @@
+/* ---------- Search bar ---------- */
+.search{background:var(--surface);color:var(--ink);border-radius:20px;padding:10px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr auto;gap:6px;box-shadow:0 18px 40px -12px rgba(20,10,80,.35)}
+.f{display:flex;flex-direction:column;padding:8px 14px;border-left:1px solid var(--line);min-width:0}
+.f:first-child{border:0}
+.f label{font-size:.72rem;color:var(--muted);font-weight:700}
+.f input,.f select{border:0;background:transparent;padding:2px 0;width:100%;outline:0;font-weight:500}
+.go{background:var(--accent);color:#fff;border:0;border-radius:14px;padding:0 26px;font-weight:700;cursor:pointer}

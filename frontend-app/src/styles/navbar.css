@@ -1,0 +1,10 @@
+/* ---------- Navbar ---------- */
+.nav-bar{background:var(--brand2);color:#fff;position:sticky;top:0;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.logo{font-weight:800;font-size:1.25rem;letter-spacing:-.02em}.logo span{color:var(--gold)}
+.links{display:flex;gap:26px;font-weight:500;font-size:.95rem}
+.links a{opacity:.8}.links a:hover,.links a.active{opacity:1}
+.auth{display:flex;align-items:center;gap:4px;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:3px}
+.auth a,.auth button{padding:7px 16px;border-radius:99px;font-size:.9rem;font-weight:700;border:0;background:none;color:#fff;cursor:pointer}
+.auth .su{background:var(--accent)} /* "Sign up" CTA */
+.who{padding:0 10px;font-size:.9rem}
