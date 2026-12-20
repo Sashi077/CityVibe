@@ -1,26 +1,296 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #081713;
+  --bg-elev: #10251e;
+  --bg-soft: #17352b;
+  --fg: #f5f6ef;
+  --muted: #b6c4ba;
+  --line: rgba(237, 247, 235, 0.13);
+  --accent: #c5f06d;
+  --accent-2: #e0f6b6;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-surface: var(--bg-elev);
+  --color-surface-soft: var(--bg-soft);
+  --font-sans: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Keep the existing page content on a consistent forest-green palette. */
+[class*="bg-[#000000]"] {
+  background-color: var(--bg) !important;
+}
+
+[class*="bg-[#05070c]"] {
+  background-color: #0d211a !important;
+}
+
+[class*="bg-[#987654]"] {
+  background-color: var(--accent) !important;
+}
+
+[class*="text-[#987654]"] {
+  color: var(--accent) !important;
+}
+
+[class*="border-[#987654]"] {
+  border-color: rgba(197, 240, 109, 0.55) !important;
+}
+
+[class*="text-[#91a8ff]"] {
+  color: var(--accent) !important;
+}
+
+[class*="bg-[#3154d4]"] {
+  background-color: var(--accent) !important;
+}
+
+[class*="hover:bg-[#4569e8]"]:hover {
+  background-color: #d3f58b !important;
+}
+
+[class*="border-[#91a8ff]"] {
+  border-color: rgba(197, 240, 109, 0.55) !important;
+}
+
+[class*="text-[#ffffff]"] {
+  color: var(--fg) !important;
+}
+
+.hero-image-motion {
+  animation: hero-image-in 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (max-height: 700px) {
+  .home-hero-content {
+    align-self: flex-start;
+    padding-top: 10rem;
+  }
+
+  .home-hero-title {
+    font-size: clamp(3.5rem, 7vw, 5rem);
+    line-height: 0.95;
+  }
+}
+
+@keyframes hero-image-in {
+  from {
+    opacity: 0.55;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  z-index: 40;
+}
+
+.font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-sans {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-logo {
+  font-family: var(--font-logo), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Consistent, balanced spacing and surfaces across all public pages. */
+main > section {
+  position: relative;
+}
+
+main > section:not(.grain-overlay) {
+  isolation: isolate;
+}
+
+.home-hero-content {
+  padding-bottom: clamp(4rem, 8svh, 7rem);
+}
+
+.home-hero-title {
+  max-width: 10ch;
+  font-size: clamp(4.25rem, 7.2vw, 7.25rem);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+
+.glass-nav {
+  border: 1px solid rgba(245, 246, 239, 0.17);
+  background: rgba(9, 25, 20, 0.62);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(22px) saturate(145%);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18), inset 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.glass-surface {
+  border: 1px solid rgba(245, 246, 239, 0.17);
+  background: linear-gradient(135deg, rgba(247, 255, 244, 0.11), rgba(247, 255, 244, 0.045)) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  backdrop-filter: blur(24px) saturate(145%);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.24), inset 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.glass-action {
+  border: 1px solid rgba(245, 246, 239, 0.34);
+  background: rgba(245, 246, 239, 0.1);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.glass-action:hover {
+  background: rgba(245, 246, 239, 0.18);
+}
+
+/* Give repeated card grids cleaner visual separation and softer edges. */
+[class*="grid"][class*="border"][class*="overflow-hidden"] {
+  border-radius: 1.25rem;
+}
+
+button,
+a,
+input,
+textarea {
+  outline-offset: 3px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(245, 245, 242, 0.35);
+  color: transparent;
+}
+
+.grain-overlay {
+  position: relative;
+}
+
+.grain-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7, 9, 15, 0.88) 0%, rgba(7, 9, 15, 0.15) 45%, rgba(7, 9, 15, 0.55) 100%);
+  pointer-events: none;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+::selection {
+  background: var(--accent);
+  color: #0a0a0a;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #7f8290;
+}
+
+/* hide scrollbar for horizontal scroll areas */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image-motion,
+  .motion-reveal {
+    animation: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-hero-content {
+    padding-top: 8.5rem;
+  }
+
+  .home-hero-title {
+    font-size: clamp(3.25rem, 16vw, 4.75rem);
+  }
+
+  .glass-surface {
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.025em;
+  }
 }
